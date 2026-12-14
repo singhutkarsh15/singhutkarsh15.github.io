@@ -377,7 +377,6 @@ html:not(.go) .stick *,html:not(.go) .mute{animation-play-state:paused}
 @media(min-width:820px){.ev{width:min(440px,100%)}}
 
 /* ---- palace, channel and night palace ---- */
-.scene{background:#4da589}
 .ground{--pw:min(100vw,680px);height:calc(var(--pw)*1.4518)}
 .ground img{width:calc(var(--pw)*4.005)}
 .ground::before{display:none}
@@ -390,6 +389,20 @@ html:not(.go) .stick *,html:not(.go) .mute{animation-play-state:paused}
 .chan .pair{margin-inline:0!important}
 @media(max-width:819px){.chan{padding-inline:14px}}
 .gnsh{display:block;width:150px;height:auto;margin:0 auto 18px;filter:drop-shadow(0 3px 6px rgba(0,60,50,.35))}
+
+/* fill the whole phone screen even when the address bar hides */
+.stick{height:100vh;height:100lvh}
+.scene{background:#3f78b8}
+/* scroll hint: a soft upward breath of the palace and names, on the compositor */
+@keyframes nudgeG{0%,100%{translate:0 0}50%{translate:0 -8vh}}
+@keyframes nudgeH{0%,100%{translate:0 0}50%{translate:0 -3vh}}
+html.nudge .ground{animation:nudgeG 2.8s cubic-bezier(.45,0,.55,1) 2}
+html.nudge .heroin{animation:nudgeH 2.8s cubic-bezier(.45,0,.55,1) 2}
+@media(prefers-reduced-motion:reduce){html.nudge .ground,html.nudge .heroin{animation:none}}
+
+/* event cards: soft layered shadow tinted to the teal, with a light top edge */
+.ev{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(8,52,45,.06),0 6px 14px -6px rgba(8,52,45,.12),0 16px 28px -16px rgba(8,52,45,.14)}
+.ev .sq .ph{box-shadow:0 0 0 1px rgba(80,40,10,.07)}
 </style>
 </head>
 <body>
@@ -714,6 +727,12 @@ $('kidsArt').innerHTML=`<circle cx="60" cy="60" r="56" fill="#f9d77e"/><g transf
 
 /* ---- twinkling stars ---- */
 {seed=21;let h='';for(let i=0;i<48;i++){const z=(1.2+rnd()*2).toFixed(1);h+=`<i style="left:${(rnd()*100).toFixed(1)}%;top:${(rnd()*62).toFixed(1)}%;width:${z}px;height:${z}px;animation-delay:${(rnd()*4).toFixed(2)}s;animation-duration:${(2.4+rnd()*3).toFixed(1)}s"></i>`}$('stars').innerHTML=h}
+
+/* ---- gentle scroll hint: the palace and names breathe upward twice, then settle ---- */
+{
+ let touched=false;['touchstart','wheel','keydown','pointerdown','scroll'].forEach(ev=>addEventListener(ev,()=>{touched=true},{passive:true,once:true}));
+ setTimeout(()=>{if(!touched&&scrollY<4)document.documentElement.classList.add('nudge')},3400);
+}
 
 /* ---- music ---- */
 const audio=new Audio('song60.mp3');audio.loop=true;audio.preload='auto';let wantSound=true,started=false;
