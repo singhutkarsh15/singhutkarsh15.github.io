@@ -465,9 +465,6 @@ h1,h2,h3,.bless,.lead,.pf p,.fam,.hotel,.kids p{text-wrap:balance}
 .ev .meta dt{padding-top:.42em}
 .ev .meta dd{text-wrap:balance}
 @media(max-width:380px){
- .comp{grid-template-columns:minmax(0,1fr);gap:4px}
- .comp i{display:none}
- .comp div{text-align:center!important}
 }
 
 /* ===== home & helpline: the original quiet two-column layout, with darker, larger text ===== */
@@ -488,6 +485,9 @@ h1,h2,h3,.bless,.lead,.pf p,.fam,.hotel,.kids p{text-wrap:balance}
 
 .invite{margin-top:-2px}
 .stick{background:#4da589}
+
+/* compliments: same two-column pairing as desktop on every phone */
+@media(max-width:600px){.comp{grid-template-columns:auto auto auto;justify-content:center;gap:8px 9px;font-size:clamp(14px,4.4vw,18px);line-height:1.3}.comp div{white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -572,8 +572,7 @@ h1,h2,h3,.bless,.lead,.pf p,.fam,.hotel,.kids p{text-wrap:balance}
    <div class="hcol"><div class="hk">Our home</div><p class="addr">17, Madhuvan Enclave,<br>Dayal Bagh, Agra</p><a class="hlink" href="https://www.google.com/maps/search/?api=1&amp;query=17+Madhuvan+Enclave+Dayal+Bagh+Agra" target="_blank" rel="noopener">Open in Google Maps</a></div>
    <div class="hcol"><div class="hk">For any help, call</div><p class="who"><span>Devesh</span><a href="tel:+919675893052">96758 93052</a></p><p class="who"><span>Kuldeep</span><a href="tel:+919953323104">99533 23104</a></p></div>
   </div>
-  <div class="rule"></div>
-  <div class="cap" style="color:#7a2a63">With best compliments from</div>
+  <div class="cap" style="color:#7a2a63;margin-top:40px">With best compliments from</div>
   <div class="comp"><div>Devesh &amp; Shveta</div><i></i><div>Dinesh Chand &amp; Seema</div><div>Kuldeep &amp; Preeti</div><i></i><div>Mohini</div><div>Vikram &amp; Sakshi</div><i></i><div>Tejbhanu</div></div>
   <div class="kids">
    <svg viewBox="0 0 120 120" id="kidsArt" aria-hidden="true"></svg>
