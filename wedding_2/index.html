@@ -175,14 +175,6 @@ html:not(.go) .stick *,html:not(.go) .mute{animation-play-state:paused}
 /* welcome */
 .welcome{--bc:#661729;background:var(--maroon);color:var(--ivory)}
 .host{font:500 clamp(28px,4vw,40px)/1.15 Cinzel,serif;color:var(--gold);margin-top:22px}
-.hostinfo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:620px;margin:26px auto 0;border-top:1px solid rgba(243,207,122,.35);border-bottom:1px solid rgba(243,207,122,.35)}
-.hcol{padding:20px 14px}.hcol+.hcol{border-left:1px solid rgba(243,207,122,.35)}
-.hcol .cap{color:var(--gold);font-size:11px;margin-bottom:10px}
-.hcol p{font-size:19px;line-height:1.4}
-.pill{display:inline-flex;align-items:center;min-height:40px;margin-top:12px;padding:8px 16px;border:1px solid rgba(243,207,122,.7);border-radius:30px;color:var(--ivory);text-decoration:none;font:500 12px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase}
-.ph{display:grid;gap:0;margin-bottom:10px}.ph span{font:500 12px Cinzel,serif;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
-.ph a{color:var(--ivory);text-decoration:none;font-size:21px;white-space:nowrap;border-bottom:1px dotted rgba(243,207,122,.7);justify-self:center}
-@media(max-width:420px){.hcol{padding:16px 6px}.hcol p{font-size:16px}.ph a{font-size:16px}.pill{padding:8px 10px;font-size:11px;letter-spacing:.06em}}
 .phones a{color:var(--ivory);border:1px solid rgba(243,207,122,.7);border-radius:30px;padding:10px 20px;text-decoration:none;font-size:19px;white-space:nowrap;min-height:44px}
 .rule{width:120px;height:1px;background:var(--gold);margin:40px auto 30px;opacity:.7}
 .comp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 16px;max-width:580px;margin:18px auto 0;font-size:20px}
@@ -274,11 +266,6 @@ html:not(.go) .stick *,html:not(.go) .mute{animation-play-state:paused}
 
 .welcome{--bc:#c9a7dc;background:linear-gradient(rgba(198,167,222,.45),rgba(232,171,203,.5)),url(img/dm-lav.webp) 0 0/280px auto,#d2a9d8;color:#4a1c48}
 .welcome .host{color:#7a2a63}
-.welcome .hostinfo{border-color:rgba(90,35,87,.3)}
-.welcome .hcol+.hcol{border-left-color:rgba(90,35,87,.3)}
-.welcome .hcol .cap,.welcome .gal .cap{color:#7a2a63}
-.welcome .pill{border-color:rgba(90,35,87,.55);color:#4a1c48}
-.welcome .ph a{color:#4a1c48;border-bottom-color:rgba(90,35,87,.5)}
 .welcome .rule{background:#7a2a63;opacity:.5}
 .welcome .comp i{background:#7a2a63}
 .gh{font-size:clamp(44px,7vw,72px);line-height:1.1;color:#5a2357;margin-top:4px}
@@ -403,6 +390,104 @@ html.nudge .heroin{animation:nudgeH 2.8s cubic-bezier(.45,0,.55,1) 2}
 /* event cards: soft layered shadow tinted to the teal, with a light top edge */
 .ev{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(8,52,45,.06),0 6px 14px -6px rgba(8,52,45,.12),0 16px 28px -16px rgba(8,52,45,.14)}
 .ev .sq .ph{box-shadow:0 0 0 1px rgba(80,40,10,.07)}
+
+/* ===== mobile pass ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:linear-gradient(#3a6fae 0 50%,#160d08 50%)}
+body{background:transparent}
+a,button{-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.bless,.lead,.pf p,.fam,.hotel,.kids p{text-wrap:balance}
+/* opening: names sized to the screen's width and height, so they never crowd the edges or overflow in landscape */
+.names{font-size:clamp(38px,min(13vw,14svh),128px);letter-spacing:.05em}
+.weds{font-size:clamp(24px,min(8vw,6.5svh),44px);letter-spacing:.16em}
+.ganesh{font-size:clamp(18px,min(5.6vw,4.2svh),28px)}
+@media(max-width:680px){.ground img{width:var(--pw)}}
+/* music button: smaller, tucked into the corner, never over the notch or home bar */
+.mute{width:46px;height:46px;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 2px 10px rgba(0,0,0,.22);opacity:.94}
+.mute svg{width:21px;height:21px}
+@media(max-width:600px){
+ /* invitation */
+ .chan{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+ .bless{font-size:21px}
+ .host{font-size:26px}
+ .lead{font-size:18px}
+ .gnsh{width:128px}
+ .chan .pair{gap:4px;margin-top:24px}
+ .pf figcaption{margin-top:8px}
+ .pf .role{font-size:10.5px;letter-spacing:.16em}
+ .pf .pnm{font-size:clamp(21px,6.4vw,27px)}
+ .pf p{font-size:13.5px;line-height:1.3;margin-top:4px}
+ .chan .with{font-size:22px;margin-top:34vw}
+ /* events */
+ .events .h{font-size:clamp(28px,8.4vw,40px)}
+ .daysbar{margin:20px -4px 24px}
+ .days button{padding:7px 4px;font-size:12.5px}
+ .days button small{font-size:13.5px}
+ .ev{padding:8px 8px 20px;border-radius:16px}
+ .ev .sq{margin-bottom:14px}
+ .evb{padding:0 6px}
+ .evd{font-size:12px;letter-spacing:.12em}
+ .ev h3{font-size:clamp(25px,7.6vw,34px);margin:4px 0 10px}
+ .ev .meta{gap:6px 14px}
+ .ev .meta dt{font-size:11px}
+ .ev .meta dd{font-size:19px}
+ .ev .vl{display:inline-block;padding-block:2px}
+ /* welcome */
+ .welcome .host{font-size:26px}
+ .comp{font-size:17px;gap:6px 10px}
+ .kids{padding:18px 16px;gap:12px}
+ /* venue */
+ .hotel{font-size:clamp(36px,11vw,56px)}
+ /* night */
+ .std{font-size:clamp(42px,13vw,64px)}
+ .bigdate{gap:10px}
+ .bigdate span{font-size:12px;letter-spacing:.16em}
+ .bigdate b{font-size:clamp(84px,26vw,120px)}
+ .togo{font-size:17px;padding-inline:8px}
+ .emb{width:200px;height:200px}
+ .fam{font-size:19px;padding-inline:6px}
+}
+/* very narrow phones: stack the home address and helpline so neither is squeezed */
+@media(max-width:380px){
+ .comp{font-size:16px}
+ .pf .role{font-size:9.5px}
+ .pf p{font-size:12.5px}
+ .names{letter-spacing:.04em}
+}
+/* phones held sideways: the opening keeps the names and palace in view */
+@media(orientation:landscape) and (max-height:500px){
+ .heroin{padding-bottom:30svh}
+ .ganesh{margin-bottom:6px}
+ .mute{width:40px;height:40px}
+ .daysbar{top:6px}
+}
+
+.ev .meta{align-items:start}
+.ev .meta dt{padding-top:.42em}
+.ev .meta dd{text-wrap:balance}
+@media(max-width:380px){
+ .comp{grid-template-columns:minmax(0,1fr);gap:4px}
+ .comp i{display:none}
+ .comp div{text-align:center!important}
+}
+
+/* ===== home & helpline: the original quiet two-column layout, with darker, larger text ===== */
+.hostinfo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:620px;margin:28px auto 0;border-block:1px solid rgba(90,35,87,.35);text-align:center}
+.hcol{display:grid;align-content:start;justify-items:center;gap:8px;padding:20px 12px}
+.hcol+.hcol{border-left:1px solid rgba(90,35,87,.35)}
+.hk{font:600 12px/1.3 Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;color:#6a2058}
+.addr{font:500 19px/1.4 "Cormorant Garamond",serif;color:#2e0d2b}
+.hlink{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;padding:8px 16px;border:1px solid rgba(90,35,87,.6);border-radius:999px;color:#3b1239;text-decoration:none;font:600 12px/1.2 Cinzel,serif;letter-spacing:.1em;text-transform:uppercase}
+.who{display:grid;justify-items:center;gap:0;margin-top:2px}
+.who span{font:600 12px/1.3 Cinzel,serif;letter-spacing:.16em;text-transform:uppercase;color:#6a2058}
+.who a{display:inline-block;padding:2px 0 4px;color:#2e0d2b;text-decoration:none;font:600 21px/1.25 "Cormorant Garamond",serif;font-variant-numeric:lining-nums;white-space:nowrap;border-bottom:1px dotted rgba(90,35,87,.6)}
+@media(max-width:440px){.hcol{padding:18px 6px}.addr{font-size:18px}.hk{letter-spacing:.14em}.hlink{padding:8px 12px;font-size:11.5px;letter-spacing:.06em}}
+@media(max-width:360px){.hostinfo{grid-template-columns:minmax(0,1fr)}.hcol+.hcol{border-left:0;border-top:1px solid rgba(90,35,87,.35)}}
+/* compliments: darker and a touch larger for reading on phones */
+.welcome .comp{color:#3b1239;font-weight:500}
+.welcome .rule+.cap,.welcome .cap{color:#6a2058!important;font-weight:600}
+
+.invite{margin-top:-2px}
+.stick{background:#4da589}
 </style>
 </head>
 <body>
@@ -430,7 +515,7 @@ html.nudge .heroin{animation:nudgeH 2.8s cubic-bezier(.45,0,.55,1) 2}
 <!-- 1 SCENE: sky, lanterns, palace -->
 <section class="scene" id="top" aria-label="Utkarsh weds Varsha">
  <div class="stick">
-  <img class="sky" id="sky" src="img/mp-sky.webp" alt="">
+  <img class="sky" id="sky" src="img/mp-sky.webp" alt="" fetchpriority="high">
   <div class="lyr" id="lfar" aria-hidden="true"></div>
   <div class="heroin" id="heroin">
    <div>
@@ -441,7 +526,7 @@ html.nudge .heroin{animation:nudgeH 2.8s cubic-bezier(.45,0,.55,1) 2}
    </div>
   </div>
   <div class="lyr" id="lnear" aria-hidden="true" style="z-index:4"></div>
-  <i class="fadeb" id="fadeb" aria-hidden="true"></i><div class="ground" id="ground"><i class="glow" aria-hidden="true"></i><img src="img/mp-palace.webp" alt="Palace with the couple in the pavilion balcony"></div>
+  <i class="fadeb" id="fadeb" aria-hidden="true"></i><div class="ground" id="ground"><i class="glow" aria-hidden="true"></i><picture><source media="(max-width:680px)" srcset="img/mp-palace-m.webp"><img src="img/mp-palace.webp" alt="Palace with the couple in the pavilion balcony" fetchpriority="high"></picture></div>
  </div>
 </section>
 
@@ -449,17 +534,17 @@ html.nudge .heroin{animation:nudgeH 2.8s cubic-bezier(.45,0,.55,1) 2}
 <section class="invite c" id="invite" aria-label="Invitation">
  <div class="floor">
   <div class="chan">
-   <img class="gnsh" src="img/ganesha.png" alt="Lord Ganesh">
+   <img class="gnsh" src="img/ganesha.png" alt="Lord Ganesh" width="279" height="296" loading="lazy" decoding="async">
    <div class="cap">With the heavenly blessings of</div>
    <p class="bless">Late Smt. Premvati &amp; Late Shri Ram Singh</p>
    <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
    <div class="host">Mrs. Asha Singh</div>
    <p class="lead it" style="margin-top:8px">invites you to join us in celebrating the wedding of her beloved son</p>
    <div class="pair">
-    <figure class="pf"><div class="jf"><img class="ph" src="img/groom.webp" alt="Utkarsh"><img class="fr" src="img/jframe.webp" alt=""></div>
+    <figure class="pf"><div class="jf"><img class="ph" src="img/groom.webp" alt="Utkarsh" loading="lazy" decoding="async"><img class="fr" src="img/jframe.webp" alt="" loading="lazy" decoding="async"></div>
      <figcaption><div class="role">The Groom</div><div class="pnm">Utkarsh</div><p>S/o Smt. Asha Singh &amp; Late Shri Uday Bhan Singh</p></figcaption></figure>
     <div class="with scr">with</div>
-    <figure class="pf"><div class="jf"><img class="ph" src="img/bride.webp" alt="Varsha"><img class="fr" src="img/jframe.webp" alt=""></div>
+    <figure class="pf"><div class="jf"><img class="ph" src="img/bride.webp" alt="Varsha" loading="lazy" decoding="async"><img class="fr" src="img/jframe.webp" alt="" loading="lazy" decoding="async"></div>
      <figcaption><div class="role">The Bride</div><div class="pnm">Varsha</div><p>D/o Shri Daulat Ram Shakya &amp; Late Smt. Seema</p></figcaption></figure>
    </div>
   </div>
@@ -484,8 +569,8 @@ html.nudge .heroin{animation:nudgeH 2.8s cubic-bezier(.45,0,.55,1) 2}
   <div class="host">Smt. Asha Singh</div>
   <p class="it" style="font-size:20px">W/o Late Shri Uday Bhan Singh</p>
   <div class="hostinfo">
-   <div class="hcol"><div class="cap">Our home</div><p>17, Madhuvan Enclave,<br>Dayal Bagh, Agra</p><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=17+Madhuvan+Enclave+Dayal+Bagh+Agra">Open in Google Maps</a></div>
-   <div class="hcol"><div class="cap">For any help, call</div><p class="ph"><span>Devesh</span><a href="tel:+919675893052">96758 93052</a></p><p class="ph"><span>Kuldeep</span><a href="tel:+919953323104">99533 23104</a></p></div>
+   <div class="hcol"><div class="hk">Our home</div><p class="addr">17, Madhuvan Enclave,<br>Dayal Bagh, Agra</p><a class="hlink" href="https://www.google.com/maps/search/?api=1&amp;query=17+Madhuvan+Enclave+Dayal+Bagh+Agra" target="_blank" rel="noopener">Open in Google Maps</a></div>
+   <div class="hcol"><div class="hk">For any help, call</div><p class="who"><span>Devesh</span><a href="tel:+919675893052">96758 93052</a></p><p class="who"><span>Kuldeep</span><a href="tel:+919953323104">99533 23104</a></p></div>
   </div>
   <div class="rule"></div>
   <div class="cap" style="color:#7a2a63">With best compliments from</div>
@@ -534,7 +619,7 @@ html.nudge .heroin{animation:nudgeH 2.8s cubic-bezier(.45,0,.55,1) 2}
   <p class="it" style="margin-top:6px">26 · 01 · 2027</p>
  </div>
 </footer>
-<img class="palN" src="img/mp-night.webp" alt="The palace courtyard at night, its arcades and water gardens glowing amber under the stars">
+<img class="palN" loading="lazy" decoding="async" width="1536" height="954" src="img/mp-night.webp" alt="The palace courtyard at night, its arcades and water gardens glowing amber under the stars">
 </div>
 
 <script>
@@ -600,7 +685,7 @@ const G=groom(),B=bride();
  // jittered grid so lanterns spread evenly without clumps
  const cells=(cols,rows,keep,skip)=>{const c=[];for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){const x=(q+.15+rnd()*.7)/cols*100,y=(r+.15+rnd()*.7)/rows*100;if(!skip||!skip(x,y))c.push([x,y])}for(let i=c.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c.slice(0,keep)};
  cells(5,8,24).forEach(([x,y],i)=>{const w=22+rnd()*24;const r=rnd()<.3?(rnd()<.5?-1:1)*(6+rnd()*9):0;f+=`<img src="img/lantern${i%3}.webp" alt="" data-v="${(3+rnd()*2.5).toFixed(2)}" style="left:min(${x.toFixed(1)}%,calc(100% - ${(w+4).toFixed(0)}px));top:${y.toFixed(1)}%;width:${w.toFixed(0)}px;opacity:${(.55+rnd()*.3).toFixed(2)};transform:translateY(var(--y,0px)) rotate(${r.toFixed(1)}deg);--d:${(34+rnd()*18).toFixed(0)}vh;--dl:${(.15+rnd()*1.1).toFixed(2)}s;--bob:${(5+rnd()*3).toFixed(1)}s">`});
- cells(4,7,15,(x,y)=>x>18&&x<74&&y>6&&y<40).forEach(([x,y],k)=>{const w=54+rnd()*66;const r=k%3===1?(rnd()<.5?-1:1)*(7+rnd()*8):0;n+=`<img src="img/lantern${k%3}.webp" alt="" data-v="${(7+rnd()*4).toFixed(2)}" style="left:min(${x.toFixed(1)}%,calc(100% - ${(w*.8).toFixed(0)}px));top:${y.toFixed(1)}%;width:${w.toFixed(0)}px;transform:translateY(var(--y,0px)) rotate(${r.toFixed(1)}deg);--d:${(62+rnd()*26).toFixed(0)}vh;--dl:${(.05+rnd()*.9).toFixed(2)}s;--bob:${(4+rnd()*3).toFixed(1)}s">`});
+ const narrow=innerWidth<600;cells(4,7,narrow?12:15,(x,y)=>narrow?(y>5&&y<38):(x>18&&x<74&&y>6&&y<40)).forEach(([x,y],k)=>{const w=narrow?(40+rnd()*44):(54+rnd()*66);const r=k%3===1?(rnd()<.5?-1:1)*(7+rnd()*8):0;n+=`<img src="img/lantern${k%3}.webp" alt="" data-v="${(7+rnd()*4).toFixed(2)}" style="left:min(${x.toFixed(1)}%,calc(100% - ${(w*.8).toFixed(0)}px));top:${y.toFixed(1)}%;width:${w.toFixed(0)}px;transform:translateY(var(--y,0px)) rotate(${r.toFixed(1)}deg);--d:${(62+rnd()*26).toFixed(0)}vh;--dl:${(.05+rnd()*.9).toFixed(2)}s;--bob:${(4+rnd()*3).toFixed(1)}s">`});
  far.innerHTML=f;near.innerHTML=n;
  // endless, very slow ascent; a lantern that leaves the top re-enters from below, out of view
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -612,20 +697,20 @@ const G=groom(),B=bride();
    requestAnimationFrame(step)};
   requestAnimationFrame(step);
  }
- const scene=$('top'),sky=$('sky'),hero=$('heroin'),ground=$('ground');
+ const scene=$('top'),sky=$('sky'),hero=$('heroin'),ground=$('ground'),stage=scene.querySelector('.stick');
  let ticking=false;
- function frame(){ticking=false;const vh=innerHeight,total=scene.offsetHeight-vh;const p=Math.min(1,Math.max(0,-scene.getBoundingClientRect().top/total));
+ function frame(){ticking=false;const vh=stage.clientHeight,total=Math.max(1,scene.offsetHeight-vh);const p=Math.min(1,Math.max(0,-scene.getBoundingClientRect().top/total));
   sky.style.transform=`translateY(${(-p*22).toFixed(2)}%)`;
   far.style.transform=`translateY(${(-p*vh*.35).toFixed(1)}px)`;
   near.style.transform=`translateY(${(-p*vh*1.05).toFixed(1)}px)`;
   hero.style.opacity=Math.max(0,1-p*5.5).toFixed(3);hero.style.transform=`translateY(${(-p*vh*1.7).toFixed(1)}px)`;
   $('fadeb').style.opacity=Math.min(1,Math.max(0,(p-.75)/.2)).toFixed(3);
-  const G=ground.offsetHeight,t0=vh-G*.2,t1=vh-G*.8,t2=vh-G+2;let ty;
+  const G=ground.offsetHeight,t0=vh-Math.min(G*.2,vh*.32),t1=vh-G*.8,t2=vh-G+3;let ty;
   near.style.opacity=Math.max(0,1-Math.max(0,p-.4)*3.2).toFixed(3);
   if(p<.6){const q=p/.6,e=1-(1-q)**3;ty=t0+(t1-t0)*e}else{const q=(p-.6)/.4,e=q<.5?2*q*q:1-(-2*q+2)**2/2;ty=t1+(t2-t1)*e}
   ground.style.transform=`translateY(${ty.toFixed(1)}px)`;}
  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
- addEventListener('resize',frame);frame();
+ addEventListener('resize',frame);if(window.visualViewport)visualViewport.addEventListener('resize',frame);if(window.ResizeObserver)new ResizeObserver(frame).observe(stage);frame();
 }
 
 /* ---- portraits ---- */
@@ -735,7 +820,7 @@ $('kidsArt').innerHTML=`<circle cx="60" cy="60" r="56" fill="#f9d77e"/><g transf
 }
 
 /* ---- music ---- */
-const audio=new Audio('song60.mp3');audio.loop=true;audio.preload='auto';let wantSound=true,started=false;
+const audio=new Audio('santoor.mp3');audio.loop=true;audio.preload='none';addEventListener('load',()=>{if(!started){audio.preload='auto';audio.load()}},{once:true});let wantSound=true,started=false;
 const icon=on=>on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 const btn=$('mute');
 function render(){const on=started&&!audio.paused;btn.innerHTML=icon(on);btn.setAttribute('aria-label',on?'Mute music':'Play music')}
