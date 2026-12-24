@@ -478,7 +478,7 @@ h1,h2,h3,.bless,.lead,.pf p,.fam,.hotel,.kids p{text-wrap:balance}
 .who span{font:600 12px/1.3 Cinzel,serif;letter-spacing:.16em;text-transform:uppercase;color:#6a2058}
 .who a{display:inline-block;padding:2px 0 4px;color:#2e0d2b;text-decoration:none;font:600 21px/1.25 "Cormorant Garamond",serif;font-variant-numeric:lining-nums;white-space:nowrap;border-bottom:1px dotted rgba(90,35,87,.6)}
 @media(max-width:440px){.hcol{padding:18px 6px}.addr{font-size:18px}.hk{letter-spacing:.14em}.hlink{padding:8px 12px;font-size:11.5px;letter-spacing:.06em}}
-@media(max-width:360px){.hostinfo{grid-template-columns:minmax(0,1fr)}.hcol+.hcol{border-left:0;border-top:1px solid rgba(90,35,87,.35)}}
+
 /* compliments: darker and a touch larger for reading on phones */
 .welcome .comp{color:#3b1239;font-weight:500}
 .welcome .rule+.cap,.welcome .cap{color:#6a2058!important;font-weight:600}
@@ -488,6 +488,17 @@ h1,h2,h3,.bless,.lead,.pf p,.fam,.hotel,.kids p{text-wrap:balance}
 
 /* compliments: same two-column pairing as desktop on every phone */
 @media(max-width:600px){.comp{grid-template-columns:auto auto auto;justify-content:center;gap:8px 9px;font-size:clamp(14px,4.4vw,18px);line-height:1.3}.comp div{white-space:nowrap}}
+
+/* home & helpline: always two columns on phones, text scales with the screen instead of stacking */
+@media(max-width:440px){
+ .hcol{padding:16px clamp(4px,1.8vw,10px)}
+ .hk{font-size:clamp(10px,3vw,12px);letter-spacing:.12em}
+ .addr{font-size:clamp(15px,4.6vw,19px)}
+ .who span{font-size:clamp(10.5px,3vw,12px)}
+ .who a{font-size:clamp(17px,5.2vw,21px)}
+ .hlink{font-size:clamp(10px,2.9vw,12px);padding:8px clamp(8px,2.6vw,14px)}
+}
+@media(max-width:360px){.welcome .cap{letter-spacing:.13em;font-size:12px}}
 </style>
 </head>
 <body>
